@@ -98,4 +98,4 @@ WolvCTF-2026/
 
 ---
 
-* Team DuthFryers*
+* Team DuthFryers
