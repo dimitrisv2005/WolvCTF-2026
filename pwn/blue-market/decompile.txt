@@ -1,0 +1,260 @@
+int64_t (* const)() _init()
+{
+    if (!__gmon_start__)
+        return __gmon_start__;
+    
+    return __gmon_start__();
+}
+
+int64_t sub_401020()
+{
+    int64_t var_8 = 0;
+    /* jump -> nullptr */
+}
+
+int64_t sub_401030()
+{
+    int64_t var_8 = 0;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401040()
+{
+    int64_t var_8 = 1;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401050()
+{
+    int64_t var_8 = 2;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401060()
+{
+    int64_t var_8 = 3;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401070()
+{
+    int64_t var_8 = 4;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401080()
+{
+    int64_t var_8 = 5;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_401090()
+{
+    int64_t var_8 = 6;
+    /* tailcall */
+    return sub_401020();
+}
+
+int64_t sub_4010a0()
+{
+    int64_t var_8 = 7;
+    /* tailcall */
+    return sub_401020();
+}
+
+void __cxa_finalize(void* d)
+{
+    /* tailcall */
+    return __cxa_finalize(d);
+}
+
+int32_t puts(char const* str)
+{
+    /* tailcall */
+    return puts(str);
+}
+
+uint64_t strlen(char const* arg1)
+{
+    /* tailcall */
+    return strlen(arg1);
+}
+
+void __stack_chk_fail() __noreturn
+{
+    /* tailcall */
+    return __stack_chk_fail();
+}
+
+int32_t printf(char const* format, ...)
+{
+    /* tailcall */
+    return printf(format);
+}
+
+char* fgets(char* buf, int32_t n, FILE* fp)
+{
+    /* tailcall */
+    return fgets(buf, n, fp);
+}
+
+int32_t setvbuf(FILE* fp, char* buf, int32_t mode, uint64_t size)
+{
+    /* tailcall */
+    return setvbuf(fp, buf, mode, size);
+}
+
+FILE* fopen(char const* filename, char const* mode)
+{
+    /* tailcall */
+    return fopen(filename, mode);
+}
+
+void exit(int32_t status) __noreturn
+{
+    /* tailcall */
+    return exit(status);
+}
+
+void _start(int64_t arg1, int64_t arg2, void (* arg3)()) __noreturn
+{
+    int64_t stack_end_1;
+    int64_t stack_end = stack_end_1;
+    void ubp_av;
+    __libc_start_main(main, __return_addr, &ubp_av, __libc_csu_init, __libc_csu_fini, arg3, 
+        &stack_end);
+    /* no return */
+}
+
+int64_t (* const)() deregister_tm_clones()
+{
+    return &__TMC_END__;
+}
+
+int64_t (* const)() register_tm_clones()
+{
+    return nullptr;
+}
+
+void __do_global_dtors_aux()
+{
+    if (completed.8055)
+        return;
+    
+    if (__cxa_finalize)
+        __cxa_finalize(__dso_handle);
+    
+    deregister_tm_clones();
+    completed.8055 = 1;
+}
+
+int64_t (* const)() frame_dummy()
+{
+    /* tailcall */
+    return register_tm_clones();
+}
+
+int32_t main(int32_t argc, char** argv, char** envp)
+{
+    int32_t argc_1 = argc;
+    char** argv_1 = argv;
+    void* fsbase;
+    int64_t rax = *(fsbase + 0x28);
+    setvbuf(stdout, nullptr, 2, 0);
+    puts("Give me a key!");
+    char buf[0x28];
+    fgets(&buf, 0x1e, stdin);
+    int32_t result;
+    
+    if (!encrypt(&buf))
+    {
+        puts("That's not it!");
+        result = 1;
+    }
+    else
+    {
+        print_flag();
+        result = 0;
+    }
+    
+    if (rax == *(fsbase + 0x28))
+        return result;
+    
+    __stack_chk_fail();
+    /* no return */
+}
+
+int64_t encrypt(void* arg1)
+{
+    int32_t var_20 = 0;
+    
+    while (true)
+    {
+        if (var_20 >= strlen(secret))
+            return 1;
+        
+        if (((*(arg1 + var_20) << 3) + 0x13) % 0x3d + 0x41 != (**&secret)[var_20])
+            break;
+        
+        var_20 += 1;
+    }
+    
+    return 0;
+}
+
+int64_t print_flag()
+{
+    void* fsbase;
+    int64_t rax = *(fsbase + 0x28);
+    FILE* fp = fopen("flag.txt", "r");
+    
+    if (!fp)
+    {
+        puts("Too bad you can only run this exploit on the server...");
+        exit(0);
+        /* no return */
+    }
+    
+    char buf[0x108];
+    fgets(&buf, 0x100, fp);
+    printf("%s", &buf);
+    int64_t result = rax ^ *(fsbase + 0x28);
+    
+    if (!result)
+        return result;
+    
+    __stack_chk_fail();
+    /* no return */
+}
+
+void __libc_csu_init()
+{
+    _init();
+    int64_t i = 0;
+    
+    do
+    {
+        int64_t entry_rdx;
+        int64_t entry_rsi;
+        int32_t entry_rdi;
+        (&__frame_dummy_init_array_entry)[i](entry_rdi, entry_rsi, entry_rdx);
+        i += 1;
+    } while (1 != i);
+}
+
+void __libc_csu_fini() __pure
+{
+    return;
+}
+
+int64_t _fini() __pure
+{
+    return;
+}
+
