@@ -2,7 +2,7 @@
   <img src="assets/logo.jpg" alt="Team DuthFryers" width="280">
 </p>
 
-# 🐺 WolvCTF 2026 — Team DuthFryers
+#  WolvCTF 2026 — Team DuthFryers
 
 Write-ups for the challenges I solved at **WolvCTF 2026**.
 
