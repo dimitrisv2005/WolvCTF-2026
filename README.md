@@ -98,4 +98,4 @@ WolvCTF-2026/
 
 ---
 
-*Write-ups by [@dimvas](https://github.com/dimitrisv2005) · Team DuthFryers*
+* Team DuthFryers*
