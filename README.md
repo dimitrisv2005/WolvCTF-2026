@@ -12,7 +12,7 @@ Each challenge has its own folder with a `README.md` write-up and the original f
 
 ---
 
-## Crypto
+## Crypto 
 
 | Challenge | Flag | Write-up |
 |---|---|---|
